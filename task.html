@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialog Form Demo</title>
+<style>
+    body{
+        font-family: Arial;
+        padding:40px;
+    }
+    dialog{
+        padding:20px;
+        border-radius:10px;
+    }
+    input{
+        margin-bottom:10px;
+        padding:5px;
+    }
+</style>
+</head>
+<body>
+
+<h2>method="dialog" Example</h2>
+<h1>change</h1>
+
+<button id="openBtn">Open Login Dialog</button>
+
+<dialog id="myDialog">
+    <form method="dialog">
+        <label>Username:</label><br>
+        <input name="username" id="username"><br>
+
+        <button value="ok">OK</button>
+        <button value="cancel">Cancel</button>
+    </form>
+</dialog>
+
+<p id="result"></p>
+
+<script>
+const dialog = document.getElementById("myDialog");
+const openBtn = document.getElementById("openBtn");
+const result = document.getElementById("result");
+
+openBtn.addEventListener("click", () => {
+    dialog.showModal();
+});
+
+dialog.addEventListener("close", () => {
+    const usernameValue = document.getElementById("username").value;
+    result.innerText = 
+        "Dialog closed. Button pressed: " + dialog.returnValue +
+        " | Username entered: " + usernameValue;
+});
+</script>
+
+</body>
+</html>
